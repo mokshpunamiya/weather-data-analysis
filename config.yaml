@@ -1,0 +1,101 @@
+# Analysis Settings
+analysis:
+  # Time series parameters
+  seasonality_detection: true
+  trend_analysis: true
+  anomaly_threshold: 2.5  # standard deviations
+  
+  # Weather analysis
+  temperature_units: "fahrenheit"
+  degree_day_base: 65
+  correlation_method: "pearson"
+  
+  # Statistical settings
+  confidence_level: 0.95
+  significance_level: 0.05
+  
+  # Feature engineering
+  create_time_features: true
+  create_weather_derivatives: true
+  
+  # Load analysis
+  peak_threshold_percentile: 95
+  low_load_threshold_percentile: 10
+
+# Visualization Settings
+visualization:
+  theme: "plotly_white"
+  color_scheme: "viridis"
+  chart_height: 400
+  chart_width: 800
+  
+  # Colors
+  primary_color: "#1f77b4"
+  secondary_color: "#ff7f0e"
+  accent_color: "#2ca02c"
+  warning_color: "#d62728"
+  
+  # Chart settings
+  show_grid: true
+  font_size: 12
+  title_font_size: 16
+
+# Dashboard Settings
+dashboard:
+  page_title: "Load & Weather Analysis Dashboard"
+  page_icon: "⚡"
+  layout: "wide"
+  sidebar_width: 300
+  enable_caching: true
+  
+  # File upload settings
+  max_file_size: 200  # MB
+  allowed_extensions: [".csv", ".txt", ".xlsx"]
+  
+  # Export settings
+  export_formats: ["PDF", "Excel", "CSV"]
+  
+# Data Processing Settings
+data:
+  # Column names for load data
+  load_columns:
+    zone_id: "zone_id"
+    year: "year"
+    month: "month"
+    day: "day"
+    hourly_prefix: "h"
+  
+  # Column names for weather data
+  weather_columns:
+    station_id: "station_id"
+    year: "year"
+    month: "month"
+    day: "day"
+    hourly_prefix: "h"
+  
+  # Data validation
+  reasonable_load_range: [0, 50000]  # MW
+  reasonable_temp_range: [-50, 120]  # Fahrenheit
+  
+  # Missing data handling
+  max_missing_percentage: 10
+  interpolation_method: "linear"
+
+# Modeling Settings (for optional modeling component)
+modeling:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+  # Features to include
+  include_weather: true
+  include_time_features: true
+  include_lag_features: true
+  
+  # Model parameters
+  models:
+    linear_regression:
+      normalize: true
+    random_forest:
+      n_estimators: 100
+      max_depth: 10
